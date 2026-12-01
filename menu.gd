@@ -4,7 +4,9 @@ extends Control
 const ABOUT_TEXT = """[center][font_size=20][b]Baker Fantasy[/b][/font_size]
 [i]Every legend starts on an empty stomach.[/i][/center]
 
-Baker Fantasy is set in [b]Alloron[/b], a world where magic soaks into everything that grows, swims, flies or burns, and so into everything you can eat. You are a baker, a cook, a wandering cuisinier with one dream: to cook the finest mythical food the world has ever tasted. Your food can level up heroes and villains alike. It can feed gods and tame monsters. You will gather legendary ingredients yourself, or commission the heroes you've fed to bring them back to you.
+Baker Fantasy is an open-world sandbox RPG set in [b]Alloron[/b], a world where magic soaks into everything that grows, swims, flies or burns, and so into everything you can eat. You are a baker, a cook, a wandering cuisinier with one dream: to cook the finest mythical food the world has ever tasted.
+
+There is no set path. You choose where to build your farm, what to grow, what to cook, who to feed and where to go. Your food can level up heroes and villains alike. It can feed gods and tame monsters. Gather legendary ingredients yourself, or send the heroes you've fed to bring them back to you.
 
 [font_size=14][b]The World of Alloron[/b][/font_size]
 Mages call the magic of Alloron [i]aether[/i]. Cooks just call it [i]flavor[/i]. Wheat grown on a ley line bakes into bread that mends broken bones. A stew of drakefin makes a coward brave until sundown. Whoever controls the kitchen controls a quiet kind of power, and kings, cults and gods all know it.
@@ -12,16 +14,14 @@ Mages call the magic of Alloron [i]aether[/i]. Cooks just call it [i]flavor[/i].
 In the oldest myth, the gods once shared a single table: [b]the Godfeast[/b]. Every season they sat together, and their harmony kept the harvests full and the seas calm. Then came the quarrel over the Last Bite. The table split, the gods scattered to their own heavens, and they have not eaten together since. The divine are hungry. The world slowly frays. And from the empty seat at the broken table, something new was born.
 
 [font_size=14][b]The Grey Hunger[/b][/font_size]
-In the far reaches of Alloron, crops are turning grey. Bread tastes of ash, honey of nothing at all. Where the blight spreads, food loses its magic, and people lose their will. Scholars call it the [b]Grey Hunger[/b]. The faithful whisper of the [b]Nameless Glutton[/b], a god born of the Last Bite who eats flavor itself. Swords cannot cut a hunger. But perhaps a cook can end it.
+Across Alloron, crops are turning grey. Bread tastes of ash, honey of nothing at all. Where the blight spreads, food loses its magic, and people lose their will. Scholars call it the [b]Grey Hunger[/b]. The faithful whisper of the [b]Nameless Glutton[/b], a god born of the Last Bite who eats flavor itself.
 
-[font_size=14][b]Your Story[/b][/font_size]
-[b]Act I: The Cold Oven.[/b] You arrive in [b]Emberwick[/b], a sleepy village in the green hills of Hearthvale, to reopen the bakery of your grandmother, [b]Nana Odette[/b]. She was once the greatest chef in Alloron, who they say cooked for gods, until she vanished. She left you her ovens, a set of well-worn knives, a 300-year-old talking sourdough starter named [b]Old Crusty[/b], and the [b]Hearthbook[/b], her legendary recipe book with most of its pages torn out.
+The Grey Hunger creeps across the map day by day. Land you care for, cook for and feed holds out against it, and you can push it back. Regions left alone fall grey. Swords cannot cut a hunger, but a cook can hold it back.
 
-[b]Act II: Roads of Flavor.[/b] Odette's missing pages are scattered across Alloron, hidden in dragon hoards, sunken ships and fey riddles. You follow them, find new ingredients, feed new heroes and come face to face with the spreading grey.
+[font_size=14][b]Your Bakery, Your Way[/b][/font_size]
+You arrive in [b]Emberwick[/b], a sleepy village in the green hills of Hearthvale, with a pouch of wheat seeds and the keys to the cold oven of your grandmother, [b]Nana Odette[/b]. She was once the greatest chef in Alloron, until she vanished. She left you a set of well-worn knives, a 300-year-old talking sourdough starter named [b]Old Crusty[/b], and the [b]Hearthbook[/b], her recipe book with most of its pages torn out.
 
-[b]Act III: The Tables Turn.[/b] The royal chefs' guild has been hoarding divine recipes. Villains grow strong at your table, or starve at it. Every faction wants a cook of your talent on its side, and your choices start to change the map of the world.
-
-[b]Act IV: The Godfeast.[/b] Gather one Divine ingredient from every heaven, climb to the Highest Table and cook the meal no mortal has ever cooked. Set the Godfeast again, and finally face the Nameless Glutton, a hunger that can only be ended by being [i]satisfied[/i].
+What comes next is up to you. Till your own fields, raise your own animals and build your own kitchen, bakery and homestead, wherever in Alloron you choose to put down roots.
 
 [font_size=14][b]Regions of Alloron[/b][/font_size]
 [b]Hearthvale[/b]: rolling wheatfields, windmills and Emberwick, your home. Golden grain, cockatrice eggs, river trout, orchard apples.
@@ -48,17 +48,21 @@ Humans, elves, dwarves, orcs, halflings, merfolk, fey, goblins and dragonkin all
 [b]Solenne[/b], goddess of sun and harvest. [b]Thal[/b], lord of the deep. [b]Mirrin[/b], the moon and keeper of dreams. [b]Grumbold[/b], the jolly god of hearth and hospitality. [b]Vesk[/b], the stormbringer. And the empty chair of the [b]Nameless Glutton[/b]. Offer them a dish worthy of their table and they'll grant blessings that change the world: endless summers, calm seas, prophetic dreams.
 
 [font_size=14][b]What You Will Do[/b][/font_size]
-[b]Cook.[/b] Bake, roast, stew, brew, fry and make sweets at stations from a humble village oven up to a star-forged hearth. Hands-on cooking means timing, heat and technique, and every dish is graded on taste, quality, freshness and presentation.
+[b]Farm.[/b] Till the soil, plant, water and harvest. Grow seasonal and magical crops, plant orchards, keep cockatrice hens and moonbee hives, and discover what grows when you plant a fallen star.
+[b]Build.[/b] Chop wood, quarry stone and craft. Raise barns, mills, greenhouses and your own bakery, then furnish and decorate it any way you like. Claim land anywhere in the world.
+[b]Prepare & Cook.[/b] Mill, churn, chop, press and ferment your harvest, then bake, roast, stew, brew, fry and make sweets at stations from a humble oven up to a star-forged hearth. Hands-on cooking means timing, heat and technique, and every dish is graded on taste, quality, freshness and presentation.
 [b]Master the Aspects.[/b] Every ingredient carries magical aspects: [color=#e8743b]Ember[/color], [color=#4a9fd8]Tide[/color], [color=#a8d8e8]Gale[/color], [color=#a08060]Stone[/color], [color=#f0d860]Light[/color], [color=#8a6abf]Shadow[/color], [color=#6abf5a]Life[/color] and [color=#888888]Void[/color]. How you combine them decides what a dish [i]does[/i]. Ingredients come in rarities from Common, Fine, Rare and Mythic up to Divine.
+[b]Run the Bakery.[/b] Set your menu and prices, serve a queue of villagers, adventurers and monsters, then upgrade and hire staff, from a goblin dishwasher to an elven pastry chef.
 [b]Feed Heroes & Villains.[/b] Your food grants buffs, permanent level-ups and new abilities. The heroes you feed grow stronger, remember your kindness and come back. Villains do too. Who you feed shapes who rules Alloron.
-[b]Adventure.[/b] Leave the bakery and explore in first person. Forage, fish, hunt, mine and fight your way through dungeons armed with a rolling pin, a cleaver, a cast-iron pan and whatever you cooked that morning.
 [b]Commission Heroes.[/b] Post requests on your bakery's board. Heroes you've fed take on the quests, and the better you fed them, the better their odds. They bring back ingredients, stories and sometimes injuries.
-[b]Run the Bakery.[/b] Set your menu and prices, serve a queue of villagers, adventurers and monsters, then upgrade, decorate and hire staff, from a goblin dishwasher to an elven pastry chef.
-[b]Grow & Raise.[/b] Tend a magical garden and greenhouse, keep cockatrice hens and moonbee hives, and discover what grows when you plant a fallen star.
+[b]Adventure.[/b] Leave the village and explore in first person, in any direction. Forage, fish, hunt, mine and fight your way through dungeons armed with a rolling pin, a cleaver, a cast-iron pan and whatever you cooked that morning.
+[b]Grow Your Skills.[/b] Farming, cooking, foraging, fishing, mining, combat, taming and trading all level up as you use them. Eat well: your own cooking fuels your health, stamina and strength.
 [b]Tame Creatures.[/b] A well-fed monster is a friend for life. Feed creatures to win them as companions, helpers and mounts.
-[b]Discover Recipes.[/b] Recover Hearthbook pages, trade recipes with chefs across the world, or just experiment. Some discoveries will be legendary. Some will explode.
-[b]Compete.[/b] Enter the cook-offs of every region and the [b]Grand Feast Tourney[/b], where the Gilded Ladle's best wait for you.
-[b]Live Through the Seasons.[/b] A full day-night cycle, four seasons, festivals and seasonal ingredients mean the world is always hungry for something new.
+[b]Discover Recipes.[/b] Trade recipes with chefs across the world, find old recipe scrolls, or just experiment. Some discoveries will be legendary. Some will explode.
+[b]Compete.[/b] Enter the cook-offs of every region and the [b]Grand Feast Tourney[/b], where the best chefs of the Gilded Ladle, the royal chefs' guild, wait for you.
+
+[font_size=14][b]The World Moves Without You[/b][/font_size]
+Alloron doesn't wait for you. Days and seasons turn, bringing festivals, weather and seasonal ingredients. Factions like the Gilded Ladle, the Adventurers' Guild, bandit clans and witch covens pursue their own plans, and territory shifts depending on who grows strong at your table. Rival chefs open shops of their own. Dragons demand their yearly feast, towns fall into famine, hero parties come home with tales and treasure, and the Grey Hunger never stops spreading.
 
 [font_size=14][b]A Taste of the Menu[/b][/font_size]
 [b]Phoenix Egg Souffle[/b]: revives the eater once from death.
@@ -70,8 +74,12 @@ Humans, elves, dwarves, orcs, halflings, merfolk, fey, goblins and dragonkin all
 [b]Starfall Pie[/b]: a permanent increase to every stat. Divine rarity.
 [b]Mimic Pie[/b]: sometimes it bites back.
 
-[font_size=14][b]Endings[/b][/font_size]
-How your story ends depends on who you fed, who you refused and what you chose to cook at the Highest Table. Reunite the heavens. Serve a shadow banquet and become the dark chef of a darker age. Or turn down godhood altogether and go home to Emberwick, where the bread is warm and the oven never goes cold again.
+[font_size=14][b]Long-Term Goals[/b][/font_size]
+Set your own goals, or chase the great ones Alloron offers, all of them optional:
+[b]Nana Odette's Trail.[/b] Her missing Hearthbook pages are hidden across the world, in dragon hoards, sunken ships and fey riddles. Find them to learn her recipes, and perhaps what became of her.
+[b]The Blessings of the Gods.[/b] Earn every god's favor with dishes worthy of their table.
+[b]The Godfeast.[/b] Gather one Divine ingredient from every heaven, climb to the Highest Table and cook the meal no mortal has ever cooked. Set the Godfeast again and face the Nameless Glutton, a hunger that can only be ended by being [i]satisfied[/i].
+Whatever you achieve leaves its mark on the world, and the world keeps going. Build a bakery in every town, train apprentices to carry on your craft, or go home to Emberwick, where the bread is warm and the oven never goes cold again.
 
 [font_size=14][b]Controls (prototype)[/b][/font_size]
 WASD move, Space jump, E interact, Esc frees the mouse."""
