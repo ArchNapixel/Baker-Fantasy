@@ -9,23 +9,26 @@ const MOUSE_SENS = 0.002
 @onready var prompt: Label = $HUD/Prompt
 @onready var stats_label: Label = $HUD/Stats
 
-var bread_count := 0:
-	set(value):
-		bread_count = value
-		_update_stats()
-var coins := 0:
-	set(value):
-		coins = value
-		_update_stats()
+var items := {"seeds": 5, "wheat": 0, "flour": 0, "bread": 0, "coins": 0}
+
+
+func add(item: String, amount: int) -> void:
+	items[item] += amount
+	_update_stats()
+
+
+func has(item: String) -> bool:
+	return items[item] > 0
 
 
 func _update_stats() -> void:
-	stats_label.text = "Bread: %d   Coins: %d" % [bread_count, coins]
+	stats_label.text = "   ".join(items.keys().map(func(k): return "%s %d" % [k.capitalize(), items[k]]))
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	ray.add_exception(self)
+	_update_stats()
 
 
 # Whatever we're looking at, if it can be interacted with.

@@ -2,6 +2,12 @@ extends Node3D
 
 const CUSTOMER_DELAY = 3.0
 const Customer = preload("res://customer.gd")
+const FarmPlot = preload("res://farm_plot.gd")
+const Mill = preload("res://mill.gd")
+
+var grass_mm: MultiMesh
+var grass_cells := {} # Vector2i 1x1m cell -> indices of the grass blades in it
+var plots := {} # Vector2i cell -> farm plot
 
 # Village layout (the world itself is 1km x 1km, see Ground in main.tscn)
 const VILLAGE_HALF = 30.0 # grass grows in a 60x60m area around the village
@@ -48,6 +54,24 @@ func _ready() -> void:
 	_build_village()
 	_spawn_grass()
 	_spawn_customer()
+	var mill := Mill.new()
+	mill.position = Vector3(-2.5, 0, -4) # next to the oven
+	add_child(mill)
+
+
+# ponytail: only checks the cell center, so a plot can overlap a building wall or the road edge by half a meter
+func can_till(cell: Vector2i) -> bool:
+	return absf(cell.x) < VILLAGE_HALF and absf(cell.y) < VILLAGE_HALF \
+		and not _is_paved(cell.x, cell.y) and not plots.has(cell)
+
+
+func till(cell: Vector2i) -> void:
+	var plot := FarmPlot.new()
+	plot.position = Vector3(cell.x, 0, cell.y)
+	add_child(plot)
+	plots[cell] = plot
+	for i in grass_cells.get(cell, []): # hide the grass under the plot
+		grass_mm.set_instance_transform(i, Transform3D(Basis(), Vector3(0, -10, 0)))
 
 
 func _build_village() -> void:
@@ -149,6 +173,8 @@ func _spawn_grass() -> void:
 		var b := Basis(Vector3.UP, randf() * TAU).scaled(Vector3(1, h, 1))
 		mm.set_instance_transform(i, Transform3D(b, Vector3(x, 0.175 * h, z)))
 		mm.set_instance_color(i, Color(0.35, 0.65, 0.25).darkened(randf() * 0.35))
+		grass_cells.get_or_add(Vector2i(roundi(x), roundi(z)), []).append(i)
+	grass_mm = mm
 
 	var grass := MultiMeshInstance3D.new()
 	grass.multimesh = mm

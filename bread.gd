@@ -23,5 +23,5 @@ func get_prompt(_player: Node) -> String:
 
 
 func interact(player: Node) -> void:
-	player.bread_count += 1
+	player.add("bread", 1)
 	queue_free()

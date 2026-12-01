@@ -40,14 +40,14 @@ func _waiting() -> bool:
 func get_prompt(player: Node) -> String:
 	if not _waiting():
 		return ""
-	if player.bread_count > 0:
+	if player.has("bread"):
 		return "[E] Sell bread (%d coins)" % PRICE
 	return "\"Got any bread?\""
 
 
 func interact(player: Node) -> void:
-	if _waiting() and player.bread_count > 0:
-		player.bread_count -= 1
-		player.coins += PRICE
+	if _waiting() and player.has("bread"):
+		player.add("bread", -1)
+		player.add("coins", PRICE)
 		bought = true
 		goal = EDGE

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://main.gd" id="1"]
 [ext_resource type="Script" path="res://player.gd" id="2"]
 [ext_resource type="Script" path="res://oven.gd" id="3"]
+[ext_resource type="Script" path="res://ground.gd" id="4"]
 
 [sub_resource type="StandardMaterial3D" id="oven_mat"]
 albedo_color = Color(0.25, 0.25, 0.28, 1)
@@ -46,6 +47,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 size = Vector3(1000, 1, 1000)
 material = SubResource("ground_mat")
+script = ExtResource("4")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 10, 0)
