@@ -5,6 +5,7 @@ const Customer = preload("res://customer.gd")
 const FarmPlot = preload("res://farm_plot.gd")
 const Mill = preload("res://mill.gd")
 const Pause = preload("res://pause.gd")
+const Save = preload("res://save.gd")
 
 var grass_mm: MultiMesh
 var grass_cells := {} # Vector2i 1x1m cell -> indices of the grass blades in it
@@ -62,6 +63,31 @@ func _ready() -> void:
 	pause_layer.layer = 10 # above the HUD
 	pause_layer.add_child(Pause.new())
 	add_child(pause_layer)
+	_load_game()
+
+
+# ponytail: bread on the ground and bakes/grinds in progress aren't saved, they're lost on quit
+func save_game() -> void:
+	Save.write({
+		"player": $Player.get_state(),
+		"plots": plots.keys().map(func(c): return [c.x, c.y, plots[c].growth]),
+	})
+
+
+func _load_game() -> void:
+	var data := Save.read()
+	if data.is_empty():
+		return
+	$Player.set_state(data.player)
+	for p in data.plots:
+		var cell := Vector2i(int(p[0]), int(p[1]))
+		till(cell)
+		plots[cell].set_growth(p[2])
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST: # closing the window
+		save_game()
 
 
 # ponytail: only checks the cell center, so a plot can overlap a building wall or the road edge by half a meter

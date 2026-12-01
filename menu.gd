@@ -84,6 +84,8 @@ Whatever you achieve leaves its mark on the world, and the world keeps going. Bu
 [font_size=14][b]Controls (prototype)[/b][/font_size]
 WASD move, Space jump, E interact, Esc pauses."""
 
+const Save = preload("res://save.gd")
+
 var pages := {} # name -> VBoxContainer, only one visible at a time
 var background := Color(0.3, 0.18, 0.1)
 
@@ -103,7 +105,9 @@ func _build_pages() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var main := _add_page("main")
 	_add_title(main, "Baker Fantasy")
-	_add_button(main, "Play", func(): get_tree().change_scene_to_file("res://main.tscn"))
+	if Save.exists():
+		_add_button(main, "Continue", _start_game) # main.gd loads the save
+	_add_button(main, "New Game", _new_game)
 	_add_button(main, "Settings", _show.bind("settings"))
 	_add_button(main, "About", _show.bind("about"))
 	_add_settings_page()
@@ -119,6 +123,24 @@ func _build_pages() -> void:
 	text.add_theme_font_size_override("italics_font_size", 10)
 	about.add_child(text)
 	_add_button(about, "Back", _show.bind("main"))
+
+
+func _start_game() -> void:
+	get_tree().change_scene_to_file("res://main.tscn")
+
+
+func _new_game() -> void:
+	if not Save.exists():
+		_start_game()
+		return
+	var confirm := ConfirmationDialog.new()
+	confirm.dialog_text = "Overwrite your save?"
+	confirm.ok_button_text = "Start New Game"
+	confirm.confirmed.connect(func():
+		Save.delete()
+		_start_game())
+	add_child(confirm)
+	confirm.popup_centered()
 
 
 func _add_settings_page() -> void:
@@ -151,13 +173,14 @@ func _add_page(page_name: String) -> VBoxContainer:
 	return box
 
 
-func _add_button(parent: Node, text: String, on_press: Callable) -> void:
+func _add_button(parent: Node, text: String, on_press: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size.x = 120
 	b.size_flags_horizontal = SIZE_SHRINK_CENTER
 	b.pressed.connect(on_press)
 	parent.add_child(b)
+	return b
 
 
 func _show(page_name: String) -> void:

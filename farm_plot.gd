@@ -36,9 +36,16 @@ func _init() -> void:
 
 
 func _process(delta: float) -> void:
-	if growth < 0 or growth >= 1:
+	if growth >= 0 and growth < 1:
+		set_growth(minf(growth + delta / GROW_TIME, 1.0))
+
+
+# -1 empties the plot; 0..1 shows wheat at that stage. Also used when loading a save.
+func set_growth(value: float) -> void:
+	growth = value
+	wheat.visible = growth >= 0
+	if growth < 0:
 		return
-	growth = minf(growth + delta / GROW_TIME, 1.0)
 	var h := lerpf(0.1, 0.8, growth)
 	wheat.scale.y = h
 	wheat.position.y = 0.05 + h / 2
@@ -56,11 +63,8 @@ func get_prompt(player: Node) -> String:
 func interact(player: Node) -> void:
 	if growth < 0 and player.has("seeds"):
 		player.add("seeds", -1)
-		growth = 0.0
-		wheat.visible = true
-		_process(0.0)
+		set_growth(0.0)
 	elif growth >= 1:
 		player.add("wheat", 1)
 		player.add("seeds", randi_range(1, 2))
-		growth = -1.0
-		wheat.visible = false
+		set_growth(-1.0)

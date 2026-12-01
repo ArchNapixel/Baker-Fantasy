@@ -21,6 +21,21 @@ func has(item: String) -> bool:
 	return items[item] > 0
 
 
+func get_state() -> Dictionary:
+	return {"items": items, "position": [position.x, position.y, position.z],
+		"yaw": rotation.y, "pitch": camera.rotation.x}
+
+
+func set_state(state: Dictionary) -> void:
+	for k in items: # only items the game knows; JSON numbers load as floats
+		items[k] = int(state.items.get(k, items[k]))
+	var p: Array = state.position
+	position = Vector3(p[0], p[1], p[2])
+	rotation.y = state.yaw
+	camera.rotation.x = state.pitch
+	_update_stats()
+
+
 func _update_stats() -> void:
 	stats_label.text = "   ".join(items.keys().map(func(k): return "%s %d" % [k.capitalize(), items[k]]))
 

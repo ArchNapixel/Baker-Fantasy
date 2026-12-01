@@ -21,7 +21,7 @@ Baker Fantasy is an **open-world sandbox RPG**. There's no fixed story path. You
 - [x] Launch the game from VS Code with F5
 - [x] Rewrite the About page to describe a sandbox game instead of a story game
 - [x] Pause menu (Resume, Settings, Quit to Menu)
-- [ ] Save and load (inventory, farm, buildings, world time)
+- [x] Save and load (inventory, farm, buildings, world time)
 - [ ] Multiple save slots
 - [ ] Settings: volume, mouse sensitivity, field of view, key rebinding, graphics quality
 - [ ] Hotbar with a selected item
