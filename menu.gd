@@ -82,37 +82,31 @@ Set your own goals, or chase the great ones Alloron offers, all of them optional
 Whatever you achieve leaves its mark on the world, and the world keeps going. Build a bakery in every town, train apprentices to carry on your craft, or go home to Emberwick, where the bread is warm and the oven never goes cold again.
 
 [font_size=14][b]Controls (prototype)[/b][/font_size]
-WASD move, Space jump, E interact, Esc frees the mouse."""
+WASD move, Space jump, E interact, Esc pauses."""
 
 var pages := {} # name -> VBoxContainer, only one visible at a time
+var background := Color(0.3, 0.18, 0.1)
 
 
+# The pause menu (pause.gd) extends this script and overrides _build_pages.
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	set_anchors_preset(PRESET_FULL_RECT)
-
 	var bg := ColorRect.new()
-	bg.color = Color(0.3, 0.18, 0.1)
+	bg.color = background
 	bg.set_anchors_preset(PRESET_FULL_RECT)
 	add_child(bg)
+	_build_pages()
+	_show("main")
 
+
+func _build_pages() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var main := _add_page("main")
-	var title := Label.new()
-	title.text = "Baker Fantasy"
-	title.add_theme_font_size_override("font_size", 32)
-	main.add_child(title)
+	_add_title(main, "Baker Fantasy")
 	_add_button(main, "Play", func(): get_tree().change_scene_to_file("res://main.tscn"))
 	_add_button(main, "Settings", _show.bind("settings"))
 	_add_button(main, "About", _show.bind("about"))
-
-	var settings := _add_page("settings")
-	var fullscreen := CheckButton.new()
-	fullscreen.text = "Fullscreen"
-	fullscreen.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
-	fullscreen.toggled.connect(func(on): DisplayServer.window_set_mode(
-		DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED))
-	settings.add_child(fullscreen)
-	_add_button(settings, "Back", _show.bind("main"))
+	_add_settings_page()
 
 	var about := _add_page("about")
 	var text := RichTextLabel.new() # scrolls on its own
@@ -126,7 +120,25 @@ func _ready() -> void:
 	about.add_child(text)
 	_add_button(about, "Back", _show.bind("main"))
 
-	_show("main")
+
+func _add_settings_page() -> void:
+	var settings := _add_page("settings")
+	var fullscreen := CheckButton.new()
+	fullscreen.text = "Fullscreen"
+	fullscreen.size_flags_horizontal = SIZE_SHRINK_CENTER
+	fullscreen.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+	fullscreen.toggled.connect(func(on): DisplayServer.window_set_mode(
+		DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED))
+	settings.add_child(fullscreen)
+	_add_button(settings, "Back", _show.bind("main"))
+
+
+func _add_title(parent: Node, text: String) -> void:
+	var title := Label.new()
+	title.text = text
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 32)
+	parent.add_child(title)
 
 
 func _add_page(page_name: String) -> VBoxContainer:
@@ -151,4 +163,5 @@ func _add_button(parent: Node, text: String, on_press: Callable) -> void:
 func _show(page_name: String) -> void:
 	for p in pages:
 		pages[p].visible = p == page_name
-	pages[page_name].find_children("*", "BaseButton", false, false)[0].grab_focus() # keyboard/gamepad navigation
+	if is_visible_in_tree(): # keyboard/gamepad navigation; the pause menu starts hidden
+		pages[page_name].find_children("*", "BaseButton", false, false)[0].grab_focus()

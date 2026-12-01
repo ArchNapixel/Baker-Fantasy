@@ -4,6 +4,7 @@ const CUSTOMER_DELAY = 3.0
 const Customer = preload("res://customer.gd")
 const FarmPlot = preload("res://farm_plot.gd")
 const Mill = preload("res://mill.gd")
+const Pause = preload("res://pause.gd")
 
 var grass_mm: MultiMesh
 var grass_cells := {} # Vector2i 1x1m cell -> indices of the grass blades in it
@@ -57,6 +58,10 @@ func _ready() -> void:
 	var mill := Mill.new()
 	mill.position = Vector3(-2.5, 0, -4) # next to the oven
 	add_child(mill)
+	var pause_layer := CanvasLayer.new()
+	pause_layer.layer = 10 # above the HUD
+	pause_layer.add_child(Pause.new())
+	add_child(pause_layer)
 
 
 # ponytail: only checks the cell center, so a plot can overlap a building wall or the road edge by half a meter
@@ -146,7 +151,7 @@ func _spawn_customer() -> void:
 func _on_customer_left() -> void:
 	if is_queued_for_deletion() or not is_inside_tree():
 		return
-	await get_tree().create_timer(CUSTOMER_DELAY).timeout
+	await get_tree().create_timer(CUSTOMER_DELAY, false).timeout
 	_spawn_customer()
 
 

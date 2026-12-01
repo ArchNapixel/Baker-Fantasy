@@ -20,7 +20,7 @@ func interact(player: Node) -> void:
 	player.add("flour", -1)
 	baking = true
 	door_mat.emission_enabled = true # door glows while baking
-	await get_tree().create_timer(BAKE_TIME).timeout
+	await get_tree().create_timer(BAKE_TIME, false).timeout
 	door_mat.emission_enabled = false
 	baking = false
 	_spawn_bread()

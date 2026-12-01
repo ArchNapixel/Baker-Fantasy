@@ -58,6 +58,6 @@ func interact(player: Node) -> void:
 		return
 	player.add("wheat", -1)
 	grinding = true
-	await get_tree().create_timer(GRIND_TIME).timeout
+	await get_tree().create_timer(GRIND_TIME, false).timeout
 	grinding = false
 	player.add("flour", 1)
